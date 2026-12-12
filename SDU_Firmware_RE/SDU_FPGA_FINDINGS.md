@@ -175,10 +175,10 @@ See **§11** for the fixed-vs-variable decision and evidence.
 |---|---|---|
 | CAPCONA @ 0x7420 = **0x30FC** | [C] `2028 FC30` @ 0x3DF0BF |
 | CAPCONB @ 0x7520 = **0x36FC** | [C] |
-| CAP/QEP unit of EVA is brought up with the PWM/ADC init | [C] |
+| CAPCONA register is written, but CAP1–3 pads are left as GPIO (GPAMUX 8–10 = 0) | [C] |
 | No confirmed firmware read of a Zone6 "angle" register | [gap] |
 
-**Best call:** rotor position is taken from the **on-chip Capture/QEP path** (EVA), not from an FPGA angle word [I]. FPGA angle decode remains possible for the rear delta-sigma path / shared fabric but is **not evidenced** in this front DSP image's XINTF traffic [I].
+**CORRECTED CALL (supersedes the earlier CAP/QEP conclusion — see §12):** `CAPCONA` is written, **but** the GPIO mux shows GPAMUX bits 8–10 = 0, so the CAP1–3/QEP pads are plain **GPIO**, not the capture/QEP peripheral [C]. On-chip QEP is therefore **ruled out** as the rotor path in this image. Rotor angle is instead read via **SPI and/or McBSP** (both live on Port F) to a resolver-to-digital converter, or possibly an FPGA angle word over XINTF Zone 6 [I] — unresolved between those, but **not** on-chip QEP. `CAPCONA` may still tick a timebase used elsewhere [H].
 
 ---
 
@@ -207,7 +207,7 @@ T1 overflow (INT2.7)
         · optional call 0x3E5BAC
         · LB *XAR7  (dispatch through function pointer @ 0x3F9AC4)
     → dispatched work (control):
-        · read ADCRESULTx (MLX currents) + CAP/QEP angle  [I]
+        · read ADCRESULTx (MLX currents) + rotor angle via SPI/McBSP or Zone6 (NOT on-chip QEP)  [I]
         · current-control math in C28x
         · write duties to EVA CMPRx (on-chip)  [I]
     → EVA hardware emits PWM; FPGA may gate/fault  [H]
@@ -232,7 +232,7 @@ ADC is armed with EV triggers (ADCTRL / EVA-EVB coupling in 0x3DF000 setup) so c
 | — | — | PWM period / duty | **N/A in FPGA** | EVA T1PR/CMPRx [C] |
 | — | — | On-chip deadtime | **disabled** | DBTCONA not written [C] |
 | TBD_FPGA+deadtime | W? | FPGA deadtime (if any) | [H] | Shared fabric with rear |
-| TBD_FPGA+angle | R? | Resolver angle | [H] | Front firmware uses EVA CAP/QEP [I] |
+| TBD_FPGA+angle | R? | Resolver angle | [H] | On-chip QEP ruled out (CAP pads = GPIO); angle via SPI/McBSP or Zone6 [I] |
 | TBD_FPGA+fault | R | Fault / status | [H] | Expected [O]; not located |
 | TBD_FPGA+fault_clr | W | Fault clear | [H] | Expected [O]; not located |
 | TBD_FPGA+enable | W | Gate enable | [H] | Expected [O]; not located |
