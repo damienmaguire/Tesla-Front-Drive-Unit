@@ -1,0 +1,68 @@
+subsystem,c28x_signal,gpio_name,mux_mode,direction,reg_evidence,pgf176_pin,inferred_board_use,confidence,notes
+gate_pwm,PWM1,GPIOA0,peripheral,n/a,GPAMUX bit0=1,92,Phase A high → FPGA,[C]+[I],EVA ACTRA complementary pair 1
+gate_pwm,PWM2,GPIOA1,peripheral,n/a,GPAMUX bit1=1,93,Phase A low → FPGA,[C]+[I],
+gate_pwm,PWM3,GPIOA2,peripheral,n/a,GPAMUX bit2=1,94,Phase B high → FPGA,[C]+[I],
+gate_pwm,PWM4,GPIOA3,peripheral,n/a,GPAMUX bit3=1,95,Phase B low → FPGA,[C]+[I],
+gate_pwm,PWM5,GPIOA4,peripheral,n/a,GPAMUX bit4=1,98,Phase C high → FPGA,[C]+[I],
+gate_pwm,PWM6,GPIOA5,peripheral,n/a,GPAMUX bit5=1,101,Phase C low → FPGA,[C]+[I],
+gate_pwm,T1PWM,GPIOA6,peripheral,n/a,GPAMUX bit6=1,,EVA T1PWM aux/sync,[C],pin: see SPRS174 GPIOA6
+gate_pwm,T2PWM,GPIOA7,peripheral,n/a,GPAMUX bit7=1,,EVA T2PWM,[C],
+gate_pwm_evb,PWM7,GPIOB0,gpio,IN,GPBMUX bit0=0; GPBDIR bit0=0,45,Discrete GPIO in,[C],not EVB PWM
+gate_pwm_evb,PWM8,GPIOB1,peripheral,n/a,GPBMUX bit1=1,46,EVB PWM aux/unused?,[C]+[H],GPBMUX=0x007E
+gate_pwm_evb,PWM9,GPIOB2,peripheral,n/a,GPBMUX bit2=1,47,EVB PWM aux/unused?,[C]+[H],
+gate_pwm_evb,PWM10,GPIOB3,peripheral,n/a,GPBMUX bit3=1,48,EVB PWM aux/unused?,[C]+[H],
+gate_pwm_evb,PWM11,GPIOB4,peripheral,n/a,GPBMUX bit4=1,49,EVB PWM aux/unused?,[C]+[H],
+gate_pwm_evb,PWM12,GPIOB5,peripheral,n/a,GPBMUX bit5=1,50,EVB PWM aux/unused?,[C]+[H],
+gate_pwm_evb,T3PWM,GPIOB6,peripheral,n/a,GPBMUX bit6=1,,EVB T3PWM,[C]+[H],
+gate_pwm_evb,T4PWM,GPIOB7,gpio,OUT,GPBMUX bit7=0; GPBDIR bit7=1,,Discrete GPIO out,[C],
+position,CAP1_QEP1,GPIOA8,gpio,IN,GPAMUX bit8=0; GPADIR bit8=0,106,NOT on-chip QEP — GPIO in,[C],CAPCONA set but pins not muxed
+position,CAP2_QEP2,GPIOA9,gpio,OUT,GPAMUX bit9=0; GPADIR bit9=1,107,Discrete GPIO out,[C],
+position,CAP3_QEPI1,GPIOA10,gpio,IN,GPAMUX bit10=0; GPADIR bit10=0,109,Discrete GPIO in,[C],
+position,TDIRA,GPIOA11,gpio,IN,GPAMUX bit11=0,116,GPIO in,[C],
+position,TCLKINA,GPIOA12,gpio,IN,GPAMUX bit12=0,117,GPIO in,[C],
+adc,ADCINA0,,dedicated_analog,IN,CHSELSEQ1 default 0; RESULT0 read,174,Likely current/Vdc/temp,[C]+[H],SEQ1
+adc,ADCINA1,,dedicated_analog,IN,not in CHSELSEQ2,173,Unknown / unused?,[H],
+adc,ADCINA2,,dedicated_analog,IN,CHSELSEQ2 nibble0=2,172,Likely phase current MLX,[C]+[I],CONV04
+adc,ADCINA3,,dedicated_analog,IN,not in CHSELSEQ2,171,Unknown,[H],
+adc,ADCINA4,,dedicated_analog,IN,CHSELSEQ2 nibble1=4,170,Likely phase current MLX,[C]+[I],CONV05
+adc,ADCINA5,,dedicated_analog,IN,CHSELSEQ2 nibble2=5,169,Likely phase current or Vdc,[C]+[I],CONV06
+adc,ADCINA6,,dedicated_analog,IN,not in CHSELSEQ2,168,Unknown,[H],
+adc,ADCINA7,,dedicated_analog,IN,CHSELSEQ2 nibble3=7,167,Likely Vdc or temperature,[C]+[I],CONV07
+adc,ADCINB0-B7,,dedicated_analog,IN,SEQ3/4 not written; RESULT8-15 read,2-9,Unmapped — possible runtime/cascade,[C]+[H],
+adc_trigger,T2CTRIP_SOCA,GPIOD1,peripheral,n/a,GPDMUX bit1=1,,EVA → ADC SOC,[C],
+fpga_bus,XZCS6AND7,,dedicated_xintf,OUT,XTIMING6 programmed,133,FPGA chip select Zone6,[C]+[X],
+fpga_bus,XRD,,dedicated_xintf,OUT,XINTF enabled,42,FPGA read strobe,[C]+[X],
+fpga_bus,XWE,,dedicated_xintf,OUT,XINTF enabled,84,FPGA write enable,[C]+[X],
+fpga_bus,XREADY,,dedicated_xintf,IN,XINTF enabled,161,FPGA ready,[C]+[X],
+fpga_bus,XA[0:17],,dedicated_xintf,OUT,Zone6 accesses,,FPGA address bus,[C]+[X],
+fpga_bus,XD[0:15],,dedicated_xintf,I/O,Zone6 accesses,,FPGA data bus,[C]+[X],
+can,CANTXA,GPIOF6,peripheral,n/a,GPFMUX bit6=1,87,CAN transmit,[C]+[I],
+can,CANRXA,GPIOF7,peripheral,n/a,GPFMUX bit7=1,89,CAN receive,[C]+[I],
+spi,SPISIMOA,GPIOF0,peripheral,n/a,GPFMUX bit0=1,40,SPI MOSI,[C]+[I],likely RDC or peripheral
+spi,SPISOMIA,GPIOF1,peripheral,n/a,GPFMUX bit1=1,41,SPI MISO,[C]+[I],
+spi,SPICLKA,GPIOF2,peripheral,n/a,GPFMUX bit2=1,34,SPI clock,[C]+[I],
+spi,SPISTEA,GPIOF3,gpio,OUT,GPFMUX bit3=0; GPFDIR bit3=1,35,Software chip-select,[C]+[I],AND cleared STE mux bit
+mcbsp,MCLKXA,GPIOF8,peripheral,n/a,GPFMUX bit8=1,28,McBSP TX clock,[C]+[I],
+mcbsp,MFSXA,GPIOF10,peripheral,n/a,GPFMUX bit10=1,26,McBSP TX frame sync,[C]+[I],
+mcbsp,MDXA,GPIOF12,peripheral,n/a,GPFMUX bit12=1,22,McBSP TX data,[C]+[I],
+mcbsp,MDRA,GPIOF13,peripheral,n/a,GPFMUX bit13=1,20,McBSP RX data,[C]+[I],
+mcbsp,MCLKRA,GPIOF9,gpio,OUT,GPFMUX bit9=0,25,GPIO (RX clk off),[C],
+mcbsp,MFSRA,GPIOF11,gpio,OUT,GPFMUX bit11=0,29,GPIO,[C],
+sci,SCITXDA,GPIOF4,gpio,OUT,GPFMUX bit4=0,155,Discrete out (SCI-A off),[C],
+sci,SCIRXDA,GPIOF5,gpio,IN,GPFMUX bit5=0,157,Discrete in,[C],
+sci,SCITXDB,GPIOG4,gpio,IN,GPGMUX=0; GPGDIR bit4=0,90,SCI-B off,[C],
+sci,SCIRXDB,GPIOG5,gpio,OUT,GPGDIR bit5=1,91,Discrete out,[C],
+discrete,GPIOA13,GPIOA13,gpio,IN,GPADIR bit13=0,122,Unknown (was C1TRIP),[C],
+discrete,GPIOA14,GPIOA14,gpio,IN,GPADIR bit14=0,123,Unknown (was C2TRIP),[C],
+discrete,GPIOA15,GPIOA15,gpio,OUT,GPADIR bit15=1,124,Unknown (was C3TRIP),[C],
+discrete,GPIOB11,GPIOB11,gpio,OUT,GPBDIR bit11=1,,Unknown (was TDIRB),[C],
+discrete,GPIOB12,GPIOB12,gpio,OUT,GPBDIR bit12=1,,Unknown (was TCLKINB),[C],
+discrete,GPIOB13,GPIOB13,gpio,OUT,GPBDIR bit13=1,,Unknown (was C4TRIP),[C],
+discrete,GPIOD0,GPIOD0,gpio,IN,GPDMUX bit0=0; GPDDIR bit0=0,,Unknown; PDPINTA mux path off,[C],
+discrete,GPIOD5,GPIOD5,gpio,OUT,GPDDIR bit5=1,,Unknown discrete out,[C],
+discrete,GPIOD6,GPIOD6,gpio,OUT,GPDDIR bit6=1,,Unknown discrete out,[C],
+discrete,GPIOE0_XINT1,GPIOE0,gpio,OUT,GPEMUX=0; GPEDIR bit0=1,149,Unknown discrete out (not XINT1),[C],
+discrete,GPIOE1_XINT2,GPIOE1,gpio,OUT,GPEDIR bit1=1,151,Unknown discrete out (not XINT2),[C],
+discrete,GPIOE2_XNMI,GPIOE2,gpio,OUT,GPEDIR bit2=1,150,Unknown discrete out (not NMI),[C],
+discrete,GPIOF14_XF,GPIOF14,gpio,OUT,GPFDIR bit14=1,,GPIO/XF,[C],
+trip,PDPINTA,T1CTRIP_PDPINTA,dedicated_or_mux,IN,IER OR #1; PIE vector default; GPDMUX PDPA=0,,Likely FPGA fault → HW PWM trip,[C]+[H]+[X],mux alternate on D0 not enabled
