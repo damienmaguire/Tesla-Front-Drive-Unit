@@ -1,0 +1,29 @@
+offset_or_addr,full_address,rw,function,confidence,notes
+—,0x00100000,—,XINTF Zone6 base (CS6),C,XTIMING6 programmed @0x3E1D54; per-offset FPGA map NOT closed
+—,0x0007100,RMW,ADCTRL1 (C28x ADC),C,Front MLX current path [O]; insn 8D40 7100 @3DF002
+—,0x0007108-0x0007118,R,ADCRESULT0-15,C,Phase current / analogs live HERE not in FPGA
+—,0x0007400,RW,GPTCONA,C,Init #0x047A (0028 7A04 @3DFB04)
+—,0x0007403,W,T1PR PWM period,C,#0x1D7C (0328 7C1D @3DFAE3); ~9.94 kHz up-down @150 MHz HSPCLK
+—,0x0007404,RMW,T1CON,C,#0xC802 then OR#0x0040 TENABLE (0428 02C8; 041A 4000)
+—,0x0007411,W,COMCONA,C,#0xA400 CENABLE=1 (1128 00A4 @3DFB06) — on-chip PWM compare enable
+—,0x0007413,W,ACTRA,C,#0x0999 complementary actions (1328 9909 @3DFAFD)
+—,0x0007414,—,DBTCONA (on-chip deadband),C,NEVER written in this image — deadband disabled
+—,0x0007415,W,CMPR1 (TI map),C,#0x03F4 (1528 F403 @3DFB10) — NOT DBTCONA
+—,0x0007417,W,CMPR3 (and early @17/@18/@19=#0x0EBE),C,1728 BE0E @3E2E98; 0x0EBE=T1PR/2 mid-duty; @18/@19 reserved on TI map
+—,0x0007420,W,CAPCONA (QEP/Capture),C,#0x30FC (2028 FC30 @3DF0BF) — angle path on-chip [I]
+—,0x0007500,RW,EVB base,C,Secondary timers / CAPCONB=#0x36FC
+—,0x000701A,W,HISPCP,C,#0 (2B1A @3E2E62) => HSPCLK=SYSCLKOUT
+—,0x000701B,W,LOSPCP,C,#3 (56BF 031B)
+—,0x0007021,RMW,PLLCR,C,set to 0xA @3E13C8-3E13D2; ~150 MHz with 30 MHz OSCCLK [I]
+—,0x0000B34,RMW,XINTCNF2,C,AND#FDFC OR#000C @3E1D40
+—,0x0000B2C,W,XTIMING6,C,work value involves 0x9224; OR#3 AND#FFBF
+—,0x3E5AC0,—,ISR T1OFINT (PIE slot14 INT2.7),C,Dispatcher; LB *XAR7 through 0x3F9AC4
+—,0x3D93D2 / 0x3D95F2,—,EV acknowledge ISRs (IRET 7602),C,Clear EVB IFR bits
+TBD_FPGA+enable,0x100000+?,W,Gate enable,H,Expected [O]; not located in DSP traffic
+TBD_FPGA+fault,0x100000+?,R,Fault / status,H,Expected [O]; not located
+TBD_FPGA+fault_clr,0x100000+?,W,Fault clear,H,Expected [O]; not located
+TBD_FPGA+angle,0x100000+?,R,Resolver angle (FPGA),H,Front uses EVA CAP/QEP instead [I]
+TBD_FPGA+deadtime,N/A (fabric constant),—,Gate-drive deadtime FIXED in FPGA bitstream,C,No DSP Zone6 write front or rear; identical disfpga/difpga md5 6bf7270f…; ns value needs bench scope
+TBD_FPGA+id,0x100000+?,R,FPGA version / ID,H,Not found
+—,N/A,N/A,Delta-sigma current / OSR / modclk,N/A,REAR only [O]
+—,N/A,N/A,PWM duty in FPGA,N/A,PWM is on-chip EVA [C]
