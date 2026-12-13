@@ -16,6 +16,8 @@ material is included or addressed — this is strictly the motor-control nuts an
 | `SDU_FPGA_REGISTER_MAP.csv` | Peripheral/register map observed in the firmware. |
 | `SDU_MCU_PINOUT.md` | C28x (TMS320F2812-class) pinout derived from the firmware's GPIO mux + peripheral config, grouped by subsystem, with 176-PGF pin numbers where known. |
 | `SDU_MCU_PINOUT.csv` | 67-signal pinout table. |
+| `SDU_FAULT_HANDLING.md` | DSP-side fault handling: software PWM kill (COMCONA FCMPOE clear + 50 % park), run/enable flag, duty clamp, plausibility window, fault latch and report-and-clear, debounce counters, and what is not recoverable from the DSP (FPGA-fabric protection, runtime-selected limits). |
+| `SDU_FAULT_REGISTERS.csv` | Address/register/threshold table backing the fault-handling write-up. |
 
 ## Confidence labels used throughout
 
@@ -28,4 +30,5 @@ Key hardware facts (stock SDU): PWM is generated on-chip by the C28x Event Manag
 (EVA, ~9.94 kHz, 3 complementary pairs); deadtime is **fixed in the FPGA fabric**, not
 DSP-programmable; front current sensing is analog (Melexis MLX → on-chip ADC), rear uses
 a 1-bit delta-sigma sensor decoded in the FPGA; the FPGA sits on the C28x external
-interface (XINTF Zone 6) and handles gate protection.
+interface (XINTF Zone 6) and handles gate protection. The DSP has no armed hardware
+PWM trip pin (PDPINTA unused); its own shutdown path is software.
