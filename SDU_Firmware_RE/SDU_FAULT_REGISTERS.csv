@@ -1,0 +1,33 @@
+category,address_word,reg_or_ram,access,value_or_bits,meaning,confidence
+pwm_enable,0x7411,COMCONA,MOV #0xA400,FCMPOE=0 at init,outputs start disabled at boot,C
+pwm_enable,0x3D8A9E,COMCONA,OR #0x200,set FCMPOE,ENABLE PWM outputs (ctx1),C
+pwm_enable,0x3E0714,COMCONA,OR #0x200,set FCMPOE,ENABLE PWM outputs (ctx2),C
+pwm_shutdown,0x3E2E96,COMCONA,AND #0xFDFF,clear FCMPOE,SHUTDOWN PWM outputs to hi-Z,C
+pwm_shutdown,0x3E2E98,CMPR1 0x7417,MOV #0x0EBE,duty=T1PR/2,park phase A at 50pct,C
+pwm_shutdown,0x3E2E9A,CMPR2 0x7418,MOV #0x0EBE,duty=T1PR/2,park phase B at 50pct,C
+pwm_shutdown,0x3E2E9C,CMPR3 0x7419,MOV #0x0EBE,duty=T1PR/2,park phase C at 50pct,C
+run_flag,0x3F8038,RAM RUN flag,MOVB #1 @0x3D8AA6/0x3E071D,set=1 on enable,software run/enable flag,C
+run_flag,0x3F8038,RAM RUN flag,MOV #0 @0x3E2EA0,cleared on shutdown,software run/enable flag,C
+run_flag,0x3F8038,RAM RUN flag,read @0x3D8DC0/0x3D8FED/0x3E0FF1,gate,when 0 modulator outputs forced to 0,C
+duty_clamp,0x3D848B-0x3D84C9,CMPR vs T1PR,CMP #0x1D7C,clamp to 0x1D7C/0x1D7B,duty saturation to PWM period 7548,C
+output_shadow_gate,0x3D84E5,COMCONA bit9,TBIT #0x9,test FCMPOE,choose real vs neutral shadow duties,C
+threshold_window,0x3D8500,EVA T2CNT 0x7405,CMP #0x2AF,lower=687,plausibility window lower bound,C
+threshold_window,0x3D8503,EVA T2CNT 0x7405,CMP #0x15D8,upper=5592,plausibility window upper bound,C
+threshold_window_units,0x3D84FF,EVA T2CNT 0x7405,read,capture/time-base value,units unknown (capture period/interval),H
+fault_flags,0x3F804F,RAM FAULTFLAGS,OR #0x1 @0x3D850D,bit0,result updated/valid strobe,I
+fault_flags,0x3F804F,RAM FAULTFLAGS,OR #0x2 @0x3D8508,bit1,latched plausibility fault,C
+fault_flags,0x3F804F,RAM FAULTFLAGS,AND #0xFFFD @0x3E2CAF,clear bit1,fault latch cleared after report,C
+fault_latch_value,0x3F804D,RAM,MOV @0x3D850A / read @0x3E2CAA,latched value,offending value captured at fault,C
+fault_report,0x3E2C9F,RAM FAULTFLAGS,TBIT #0x1,gate,report only if latched,C
+fault_report,0x3E2CAB,func 0x3DF5C2,LCR,code AL=0x62 value AH,event reporter call (window fault),C
+fault_report,0x3E2F05,func 0x3DF5C2,LCR,code AL=0x58,event reporter call (other event),C
+event_reporter,0x3DF5C2,function,call target,AL=code AH=value,generic 8-bit fault/event code reporter,C
+debounce,0x3DF829,RAM 0x3F9180,CMP #0x1F4,limit=500,debounce counter -> latch flag + actions,C
+debounce,0x3E2F6A,RAM 0x3F93A8,CMP #0x1F4,limit=500,dwell counter saturating at 500 ticks,C
+debounce,0x3E0FF3,RAM 0x3F80x,CMP #0x1F4,limit=500,enable-gated dwell before acting,C
+isr,0x3E5AC0,T1OF ISR,PIE slot14 INT2.7,dispatcher,tick++ poll status dispatch via ptr 0x3F9AC4,C
+isr_status,0x3F9C97,RAM ISR_STATUS,read x13 (0x3E558F+),masks 0xC001/0xC004/0xC008,mode/run/fault gating word,C
+can,0x6000,eCAN-A control,init/RMW @0x3DA6AA,bit timing + mailbox cfg,eCAN-A active,C
+can_tx,0x6100,eCAN-A mailbox,XAR writes (0x3DB394 etc),TX payload,fault/status TX builders; code->ID map not closed,H
+fpga_zone6,0x100000,XINTF CS6,none,no load/store found,FPGA fault/status regs NOT accessed by DSP,C
+hw_trip,n/a,PDPINTA,not armed,GPDMUX bit0=GPIO,no hardware PWM trip; shutdown is software FCMPOE,C
